@@ -1,0 +1,735 @@
+<meta charset="UTF-8">
+<style>
+:root {
+  --navy: #0C447C;
+  --gold: #BA7517;
+  --teal: #1D9E75;
+  --gray-bg: #F5F5F5;
+  --gray-border: #E2E2E2;
+  --gray-text: #555;
+  --gray-subtle: #999;
+  --text-dark: #1A1A1A;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: var(--gray-bg);
+  color: var(--text-dark);
+}
+
+/* ── Header ── */
+.report-header {
+  background: var(--navy);
+  padding: 22px 24px 18px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+.report-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.report-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+.report-gold-bar {
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 14px;
+}
+
+/* ── Navigation ── */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1.5px solid var(--gray-border);
+  background: var(--white);
+  border-radius: 4px 4px 0 0;
+}
+.nav-btn {
+  padding: 10px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--gray-text);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: -1.5px;
+}
+.nav-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+  font-weight: 700;
+}
+.nav-btn:hover:not(.active) {
+  color: var(--navy);
+  background: var(--gray-bg);
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── Metric cards ── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.metric {
+  background: var(--white);
+  border: 0.5px solid var(--gray-border);
+  border-top: 2.5px solid var(--navy);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.metric-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gray-text);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.metric-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.metric-sub {
+  font-size: 11px;
+  color: var(--gray-subtle);
+  margin-top: 4px;
+}
+.metric-value.green { color: var(--teal); }
+.metric-value.amber { color: var(--gold); }
+
+/* ── Cards ── */
+.chart-wrap { position: relative; width: 100%; margin-bottom: 4px; }
+
+.card {
+  background: var(--white);
+  border: 0.5px solid var(--gray-border);
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding-bottom: 9px;
+  border-bottom: 0.5px solid var(--gray-border);
+  position: relative;
+}
+.card-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 28px;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--gray-text);
+}
+.legend span { display: flex; align-items: center; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── Bars ── */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.bar-label { font-size: 11px; color: var(--gray-text); width: 110px; flex-shrink: 0; }
+.bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--gray-bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+.bar-val { font-size: 12px; font-weight: 700; color: var(--navy); width: 42px; text-align: right; flex-shrink: 0; }
+
+/* ── Personas ── */
+.persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.persona-card {
+  border: 0.5px solid var(--gray-border);
+  border-radius: 4px;
+  padding: 16px;
+  background: var(--white);
+}
+.persona-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.persona-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.persona-detail { font-size: 12px; color: var(--gray-text); line-height: 1.6; }
+.persona-price { font-size: 12px; font-weight: 500; margin-top: 10px; color: var(--text-dark); }
+
+/* ── Risks ── */
+.risk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--gray-bg);
+}
+.risk-name { font-size: 12px; color: var(--text-dark); flex: 1; }
+.risk-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+.badge-red { background: #FCEBEB; color: #A32D2D; }
+.badge-amber { background: #FEF3E0; color: #7A4508; }
+.badge-green { background: #E8F5EE; color: #0D5E40; }
+
+.score-wrap { display: flex; gap: 5px; flex-shrink: 0; }
+.score-dot { width: 11px; height: 11px; border-radius: 50%; }
+.score-dot.filled-red { background: #E24B4A; }
+.score-dot.filled-amber { background: #EF9F27; }
+.score-dot.filled-green { background: var(--teal); }
+.score-dot.empty { background: var(--gray-bg); border: 0.5px solid #CCC; }
+
+/* ── Trajectory ── */
+.traj-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.traj-card {
+  border: 0.5px solid var(--gray-border);
+  border-radius: 4px;
+  padding: 18px 16px;
+  background: var(--white);
+  position: relative;
+}
+.traj-card.recommended { border-color: var(--teal); border-width: 1.5px; }
+.traj-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.traj-ca {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+.traj-desc { font-size: 12px; color: var(--gray-text); line-height: 1.6; margin-bottom: 12px; }
+.traj-pros { font-size: 12px; color: var(--gray-text); }
+.traj-pros li { margin-bottom: 4px; list-style: none; padding-left: 16px; position: relative; }
+.traj-pros li::before { content: '+'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+.recommended-badge {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── KPI ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.kpi-card { border: 0.5px solid var(--gray-border); border-radius: 4px; padding: 14px; background: var(--white); }
+.kpi-metric { font-size: 24px; font-weight: 700; margin: 6px 0 3px; }
+.kpi-target { font-size: 11px; color: var(--gray-subtle); }
+.progress-bar { height: 4px; background: var(--gray-bg); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 2px; }
+
+/* ── Plan steps ── */
+.step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) { .row2, .traj-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div style="padding: 0 0 2rem;">
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="report-eyebrow">Étude stratégique complète · France D2C · Mars 2026</div>
+  <div class="report-title">PureVita — Gummies Magnésium Bisglycinate</div>
+  <div class="report-gold-bar"></div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="show('marche')">Marché</button>
+  <button class="nav-btn" onclick="show('concurrence')">Concurrence</button>
+  <button class="nav-btn" onclick="show('personas')">Personas</button>
+  <button class="nav-btn" onclick="show('finance')">Finance</button>
+  <button class="nav-btn" onclick="show('risques')">Risques</button>
+  <button class="nav-btn" onclick="show('strategie')">Stratégie</button>
+</div>
+
+<!-- MARCHÉ -->
+<div id="marche" class="section active">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Marché CA France</div><div class="metric-value">3 Md€</div><div class="metric-sub">+5,7% en 2024</div></div>
+    <div class="metric"><div class="metric-label">TAM Stress/Sommeil</div><div class="metric-value">320 M€</div><div class="metric-sub">CAGR 8,5%</div></div>
+    <div class="metric"><div class="metric-label">SAM PureVita</div><div class="metric-value">130 M€</div><div class="metric-sub">Gummies 25-45 ans urbains</div></div>
+    <div class="metric"><div class="metric-label">SOM an 1</div><div class="metric-value green">1,8 M€</div><div class="metric-sub">Cible réaliste</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Croissance du marché CA France (Md€)</div>
+    <div class="legend">
+      <span><span class="dot" style="background:#0C447C"></span>Marché total CA</span>
+      <span><span class="dot" style="background:#1D9E75"></span>Segment Stress/Sommeil</span>
+    </div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="chartMarche"></canvas>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="card-title">Répartition canaux de distribution</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="chartCanaux"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Croissance segment gummies France</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="chartGummies"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Motivations d'achat — compléments alimentaires France 2024</div>
+    <div style="margin-top: 8px;">
+      <div class="bar-row"><div class="bar-label">Immunité / Vitalité</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:#0C447C"></div></div><div class="bar-val">48%</div></div>
+      <div class="bar-row"><div class="bar-label">Forme générale</div><div class="bar-track"><div class="bar-fill" style="width:44%;background:#0C447C"></div></div><div class="bar-val">44%</div></div>
+      <div class="bar-row"><div class="bar-label">Améliorer le sommeil</div><div class="bar-track"><div class="bar-fill" style="width:36%;background:#1D9E75"></div></div><div class="bar-val">36%</div></div>
+      <div class="bar-row"><div class="bar-label">Réguler le stress</div><div class="bar-track"><div class="bar-fill" style="width:31%;background:#1D9E75"></div></div><div class="bar-val">31%</div></div>
+      <div class="bar-row"><div class="bar-label">Digestion</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:#BA7517"></div></div><div class="bar-val">29%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCURRENCE -->
+<div id="concurrence" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Concurrents directs</div><div class="metric-value">10</div><div class="metric-sub">Identifiés France/Europe</div></div>
+    <div class="metric"><div class="metric-label">Leader marché gummies</div><div class="metric-value">Mium Lab</div><div class="metric-sub">38 M€ CA 2021</div></div>
+    <div class="metric"><div class="metric-label">Espace blanc</div><div class="metric-value green">Confirmé</div><div class="metric-sub">Bisglycinate en gummies</div></div>
+    <div class="metric"><div class="metric-label">Fenêtre temporelle</div><div class="metric-value amber">12-18 mois</div><div class="metric-sub">Avant imitation</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Matrice prix vs valeur perçue</div>
+    <div class="chart-wrap" style="height:280px">
+      <canvas id="chartConcurrence"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Scores de menace concurrentielle (1–10)</div>
+    <div style="margin-top: 8px;">
+      <div class="bar-row"><div class="bar-label">Mium Lab</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:#E24B4A"></div></div><div class="bar-val">9/10</div></div>
+      <div class="bar-row"><div class="bar-label">Epycure</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:#EF9F27"></div></div><div class="bar-val">7/10</div></div>
+      <div class="bar-row"><div class="bar-label">Nutri&amp;Co</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:#EF9F27"></div></div><div class="bar-val">7/10</div></div>
+      <div class="bar-row"><div class="bar-label">Cuure</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#EF9F27"></div></div><div class="bar-val">6/10</div></div>
+      <div class="bar-row"><div class="bar-label">Lashilé</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#1D9E75"></div></div><div class="bar-val">5/10</div></div>
+      <div class="bar-row"><div class="bar-label">Novoma</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#1D9E75"></div></div><div class="bar-val">5/10</div></div>
+      <div class="bar-row"><div class="bar-label">Arkopharma</div><div class="bar-track"><div class="bar-fill" style="width:40%;background:#1D9E75"></div></div><div class="bar-val">4/10</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONAS -->
+<div id="personas" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Priorité 1</div><div class="metric-value" style="font-size:16px;font-weight:700">L'Active Stressée</div><div class="metric-sub">35-38% du marché cible</div></div>
+    <div class="metric"><div class="metric-label">Priorité 2</div><div class="metric-value" style="font-size:16px;font-weight:700">La Silver-Sereine</div><div class="metric-sub">22-26% du marché cible</div></div>
+    <div class="metric"><div class="metric-label">Priorité 3</div><div class="metric-value" style="font-size:16px;font-weight:700">Le Jeune Papa</div><div class="metric-sub">16-20% — sous-adressé</div></div>
+    <div class="metric"><div class="metric-label">Priorité 4</div><div class="metric-value" style="font-size:16px;font-weight:700">L'Étudiant·e</div><div class="metric-sub">20-23% — viralité organique</div></div>
+  </div>
+
+  <div class="persona-grid">
+    <div class="persona-card" style="border-top:2.5px solid #0C447C">
+      <div class="persona-name">L'Active Stressée</div>
+      <span class="persona-tag" style="background:#E6F1FB;color:#0C447C">Priorité 1 — Quick Win</span>
+      <div class="persona-detail">30-35 ans · Cadre urbaine · 2 800-4 200€/mois<br>Réveils nocturnes · Tension chronique · Sceptique CA</div>
+      <div class="persona-price">Zone prix : 20-29€ · <strong>Sweet spot : 24,90€</strong></div>
+    </div>
+    <div class="persona-card" style="border-top:2.5px solid #1D9E75">
+      <div class="persona-name">La Silver-Sereine</div>
+      <span class="persona-tag" style="background:#E1F5EE;color:#0D5E40">Priorité 2 — LTV max</span>
+      <div class="persona-detail">52-65 ans · Profession libérale · 4 500-9 000€/mois<br>Experte composition · Périménopause · Traçabilité TRAACS</div>
+      <div class="persona-price">Zone prix : 22-40€ · <strong>Insensible au prix</strong></div>
+    </div>
+    <div class="persona-card" style="border-top:2.5px solid #BA7517">
+      <div class="persona-name">Le Jeune Papa</div>
+      <span class="persona-tag" style="background:#FEF3E0;color:#7A4508">Priorité 3 — Phase 2</span>
+      <div class="persona-detail">33-40 ans · Ingénieur / Cadre · Enfants 0-6 ans<br>Nuits fragmentées · Irritabilité · Pragmatique</div>
+      <div class="persona-price">Zone prix : 18-30€ · <strong>Abonnement naturel</strong></div>
+    </div>
+    <div class="persona-card" style="border-top:2.5px solid #555">
+      <div class="persona-name">L'Étudiant·e Anxieux·se</div>
+      <span class="persona-tag" style="background:#EEEDFE;color:#3C3489">Priorité 4 — Viralité</span>
+      <div class="persona-detail">19-24 ans · Ville universitaire · 500-1 100€/mois<br>Examens · Budget serré · TikTok natif</div>
+      <div class="persona-price">Zone prix : 17-25€ · <strong>Code promo décisif</strong></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">LTV estimée par persona (€ sur 12 mois)</div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="chartPersonas"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCE -->
+<div id="finance" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Prix de vente</div><div class="metric-value">24,90€</div><div class="metric-sub">TTC cure 30 jours</div></div>
+    <div class="metric"><div class="metric-label">Marge brute</div><div class="metric-value green">52,3%</div><div class="metric-sub">12,35€ / unité</div></div>
+    <div class="metric"><div class="metric-label">CAC cible (M6+)</div><div class="metric-value">25€</div><div class="metric-sub">Blended tous canaux</div></div>
+    <div class="metric"><div class="metric-label">LTV / CAC</div><div class="metric-value green">2,98x</div><div class="metric-sub">Objectif 3x</div></div>
+    <div class="metric"><div class="metric-label">Break-even</div><div class="metric-value amber">Mois 10-11</div><div class="metric-sub">1 174 unités/mois</div></div>
+    <div class="metric"><div class="metric-label">CA cible An 1</div><div class="metric-value">150 K€</div><div class="metric-sub">Scénario central</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Projection CA 3 ans — scénario central (K€)</div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="chartCA"></canvas>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="card-title">Décomposition marge brute</div>
+      <div style="margin-top:10px;">
+        <div class="bar-row"><div class="bar-label">Prix HT</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0C447C"></div></div><div class="bar-val">23,60€</div></div>
+        <div class="bar-row"><div class="bar-label">COGS</div><div class="bar-track"><div class="bar-fill" style="width:27.5%;background:#E24B4A"></div></div><div class="bar-val">6,50€</div></div>
+        <div class="bar-row"><div class="bar-label">Livraison</div><div class="bar-track"><div class="bar-fill" style="width:13.5%;background:#EF9F27"></div></div><div class="bar-val">3,20€</div></div>
+        <div class="bar-row"><div class="bar-label">Transaction</div><div class="bar-track"><div class="bar-fill" style="width:4%;background:#EF9F27"></div></div><div class="bar-val">0,95€</div></div>
+        <div class="bar-row"><div class="bar-label">Retours</div><div class="bar-track"><div class="bar-fill" style="width:2.5%;background:#EF9F27"></div></div><div class="bar-val">0,60€</div></div>
+        <div class="bar-row"><div class="bar-label" style="font-weight:700;color:#0C447C">Marge brute</div><div class="bar-track"><div class="bar-fill" style="width:52.3%;background:#1D9E75"></div></div><div class="bar-val" style="color:#1D9E75">12,35€</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">3 scénarios pricing</div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="chartScenarios"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RISQUES -->
+<div id="risques" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Risques Zone Rouge</div><div class="metric-value" style="color:#A32D2D">4</div><div class="metric-sub">Score ≥ 12</div></div>
+    <div class="metric"><div class="metric-label">Risques Zone Orange</div><div class="metric-value amber">10</div><div class="metric-sub">Score 6-12</div></div>
+    <div class="metric"><div class="metric-label">Risques Zone Verte</div><div class="metric-value green">1</div><div class="metric-sub">Score ≤ 5</div></div>
+    <div class="metric"><div class="metric-label">Risque n°1</div><div class="metric-value" style="font-size:14px;font-weight:700">Épuisement trésorerie</div><div class="metric-sub">Score 15 — Critique</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Matrice probabilité × impact — Top 15 risques</div>
+    <div class="chart-wrap" style="height:260px">
+      <canvas id="chartRisques"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Scoring des risques prioritaires</div>
+    <div style="margin-top:4px">
+      <div class="risk-row"><div class="risk-name">Entrée concurrent capitalisé (M1)</div><div class="score-wrap"><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-red">16/25</div></div>
+      <div class="risk-row"><div class="risk-name">Épuisement trésorerie (F1)</div><div class="score-wrap"><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-red">15/25</div></div>
+      <div class="risk-row"><div class="risk-name">Avis négatifs en cascade (RP2)</div><div class="score-wrap"><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-red">12/25</div></div>
+      <div class="risk-row"><div class="risk-name">ROAS Meta insuffisant (F3)</div><div class="score-wrap"><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot filled-red"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-red">12/25</div></div>
+      <div class="risk-row"><div class="risk-name">Défaillance façonnier (O1)</div><div class="score-wrap"><div class="score-dot filled-amber"></div><div class="score-dot filled-amber"></div><div class="score-dot empty"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-amber">10/25</div></div>
+      <div class="risk-row"><div class="risk-name">Contrôle DGCCRF (R2)</div><div class="score-wrap"><div class="score-dot filled-amber"></div><div class="score-dot filled-amber"></div><div class="score-dot empty"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-amber">9/25</div></div>
+      <div class="risk-row" style="border-bottom:none"><div class="risk-name">Effet indésirable (RP3)</div><div class="score-wrap"><div class="score-dot filled-green"></div><div class="score-dot empty"></div><div class="score-dot empty"></div><div class="score-dot empty"></div><div class="score-dot empty"></div></div><div class="risk-badge badge-green">4/25</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STRATÉGIE -->
+<div id="strategie" class="section">
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-label">Trajectoire recommandée</div><div class="metric-value green" style="font-size:16px">B — Équilibrée</div><div class="metric-sub">DTC + Amazon + budget maîtrisé</div></div>
+    <div class="metric"><div class="metric-label">Objectif CA 18 mois</div><div class="metric-value">1 M€</div><div class="metric-sub">Atteignable avec catalyseur</div></div>
+    <div class="metric"><div class="metric-label">Financement requis</div><div class="metric-value amber">100-120 K€</div><div class="metric-sub">Avant lancement</div></div>
+    <div class="metric"><div class="metric-label">Break-even</div><div class="metric-value">Mois 10-11</div><div class="metric-sub">1 174 unités/mois</div></div>
+  </div>
+
+  <div class="traj-grid">
+    <div class="traj-card">
+      <div class="traj-label" style="color:#888">A — Conservatrice</div>
+      <div class="traj-ca">150-220 K€</div>
+      <div class="traj-desc">Amazon uniquement, croissance organique sans pub payante.</div>
+      <ul class="traj-pros">
+        <li>Budget minimal</li>
+        <li>Lancement rapide</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:#A32D2D;line-height:1.6">— Données client inexistantes<br>— Objectif 1M€ impossible</div>
+    </div>
+    <div class="traj-card recommended">
+      <div class="recommended-badge">Recommandée</div>
+      <div class="traj-label" style="color:#1D9E75">B — Équilibrée</div>
+      <div class="traj-ca">480-680 K€</div>
+      <div class="traj-desc">DTC-first + Amazon complémentaire, 5K€/mois d'ads maîtrisés.</div>
+      <ul class="traj-pros">
+        <li>Données propriétaires</li>
+        <li>LTV maximisée</li>
+        <li>Réversible et scalable</li>
+      </ul>
+    </div>
+    <div class="traj-card">
+      <div class="traj-label" style="color:#BA7517">C — Agressive</div>
+      <div class="traj-ca">800K-1,4M€</div>
+      <div class="traj-desc">Levée de fonds 300-500K€, influence massive, omniprésence.</div>
+      <ul class="traj-pros">
+        <li>Vitesse maximale</li>
+        <li>Notoriété rapide</li>
+      </ul>
+      <div style="margin-top:10px;font-size:11px;color:#A32D2D;line-height:1.6">— Levée très difficile pre-revenue<br>— Risque burn-out fondateurs</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">Allocation budget marketing — 5 000€/mois</div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="chartBudget"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Plan 90 jours — 5 actions prioritaires</div>
+    <div style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+      <div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:0.5px solid #F5F5F5">
+        <div class="step-circle" style="background:#0C447C;color:#fff">1</div>
+        <div><div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:3px">Sécuriser 100-120K€ avant le lancement</div><div style="font-size:12px;color:#666">Love money, prêt BPI France Création, Réseau Entreprendre — dès J+1</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:0.5px solid #F5F5F5">
+        <div class="step-circle" style="background:#1D9E75;color:#fff">2</div>
+        <div><div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:3px">Qualifier un façonnier secondaire</div><div style="font-size:12px;color:#666">200 unités test + COA complet — assurance vitale en cas de rupture</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:0.5px solid #F5F5F5">
+        <div class="step-circle" style="background:#BA7517;color:#fff">3</div>
+        <div><div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:3px">Produire et valider 10 créatifs UGC</div><div style="font-size:12px;color:#666">Test 50€/créatif sur 5 jours — identifier les 3 hooks CTR &gt; 2,5%</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:0.5px solid #F5F5F5">
+        <div class="step-circle" style="background:#0C447C;color:#fff;opacity:0.7">4</div>
+        <div><div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:3px">Construire la liste VIP pré-lancement</div><div style="font-size:12px;color:#666">Objectif 300 inscrits avant le Jour J — réseau, groupes wellness, influenceurs</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0">
+        <div class="step-circle" style="background:#1D9E75;color:#fff;opacity:0.7">5</div>
+        <div><div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:3px">Fixer les 3 métriques de pilotage hebdomadaire</div><div style="font-size:12px;color:#666">CAC blended · Taux renouvellement J+30 · ROAS Meta par adset</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const gridColor = 'rgba(0,0,0,0.05)';
+const textColor = '#888';
+
+const defaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#fff',
+      titleColor: '#0C447C',
+      bodyColor: '#555',
+      borderColor: '#E2E2E2',
+      borderWidth: 1,
+      padding: 10,
+      titleFont: { weight: '700', family: "'Helvetica Neue', Arial, sans-serif" }
+    }
+  },
+  scales: {
+    x: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11, family: "'Helvetica Neue', Arial, sans-serif" } } },
+    y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 11, family: "'Helvetica Neue', Arial, sans-serif" } } }
+  }
+};
+
+new Chart(document.getElementById('chartMarche'), {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023','2024','2025','2026P','2027P','2028P'],
+    datasets: [
+      { label: 'CA total', data: [2.1,2.3,2.5,2.6,2.7,2.9,3.0,3.15,3.35,3.55], borderColor: '#0C447C', backgroundColor: 'rgba(12,68,124,0.07)', fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#0C447C' },
+      { label: 'Stress/Sommeil', data: [0.14,0.16,0.19,0.21,0.24,0.27,0.32,0.35,0.39,0.43], borderColor: '#1D9E75', backgroundColor: 'rgba(29,158,117,0.07)', fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#1D9E75' }
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, ticks: { ...defaults.scales.y.ticks, callback: v => v + ' Md€' } } } }
+});
+
+new Chart(document.getElementById('chartCanaux'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Pharmacie 55%','E-commerce 11%','Magasins bio 8%','GMS 8%','Parapharmacie 5%','Autres 13%'],
+    datasets: [{ data: [55,11,8,8,5,13], backgroundColor: ['#0C447C','#1D9E75','#BA7517','#4A7FAA','#6CB8A0','#B0A898'], borderWidth: 0 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'bottom', labels: { font: { size: 10, family: "'Helvetica Neue', Arial, sans-serif" }, color: textColor, boxWidth: 10, padding: 8 } }, tooltip: defaults.plugins.tooltip }, cutout: '62%' }
+});
+
+new Chart(document.getElementById('chartGummies'), {
+  type: 'bar',
+  data: {
+    labels: ['2019','2020','2021','2022','2023','2024'],
+    datasets: [{ label: '% part gummies', data: [4,5,6,8,12,14], backgroundColor: (ctx) => ctx.dataIndex === 5 ? '#BA7517' : '#0C447C', borderRadius: 3 }]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, ticks: { ...defaults.scales.y.ticks, callback: v => v + '%' } } } }
+});
+
+new Chart(document.getElementById('chartConcurrence'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      { label: 'Mium Lab', data: [{ x: 19, y: 6.5, r: 18 }], backgroundColor: 'rgba(226,75,74,0.65)', borderColor: '#E24B4A', borderWidth: 1 },
+      { label: 'Epycure', data: [{ x: 27, y: 7.5, r: 12 }], backgroundColor: 'rgba(239,159,39,0.65)', borderColor: '#EF9F27', borderWidth: 1 },
+      { label: 'Nutri&Co', data: [{ x: 23, y: 9, r: 11 }], backgroundColor: 'rgba(12,68,124,0.6)', borderColor: '#0C447C', borderWidth: 1 },
+      { label: 'PureVita', data: [{ x: 24.9, y: 9.5, r: 10 }], backgroundColor: 'rgba(29,158,117,0.85)', borderColor: '#1D9E75', borderWidth: 2 },
+      { label: 'Zohi', data: [{ x: 13, y: 4, r: 7 }], backgroundColor: 'rgba(176,168,152,0.6)', borderColor: '#B0A898', borderWidth: 1 },
+      { label: 'Pharmacie', data: [{ x: 10, y: 3, r: 14 }], backgroundColor: 'rgba(74,127,170,0.5)', borderColor: '#4A7FAA', borderWidth: 1 }
+    ]
+  },
+  options: {
+    ...defaults,
+    plugins: { ...defaults.plugins, legend: { display: true, position: 'bottom', labels: { font: { size: 10, family: "'Helvetica Neue', Arial, sans-serif" }, color: textColor, boxWidth: 10, padding: 8, usePointStyle: true } } },
+    scales: {
+      x: { ...defaults.scales.x, title: { display: true, text: 'Prix (€/cure)', color: textColor, font: { size: 11 } }, min: 6, max: 35 },
+      y: { ...defaults.scales.y, title: { display: true, text: 'Valeur perçue', color: textColor, font: { size: 11 } }, min: 1, max: 11 }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartPersonas'), {
+  type: 'bar',
+  data: {
+    labels: ['Active Stressée','Silver-Sereine','Jeune Papa','Étudiant·e'],
+    datasets: [
+      { label: 'LTV estimée (€)', data: [111, 148, 98, 45], backgroundColor: ['#0C447C','#1D9E75','#BA7517','#4A7FAA'], borderRadius: 3 }
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, ticks: { ...defaults.scales.y.ticks, callback: v => v + '€' } } } }
+});
+
+new Chart(document.getElementById('chartCA'), {
+  type: 'bar',
+  data: {
+    labels: ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','An 2','An 3'],
+    datasets: [
+      { label: 'CA (K€)', data: [2.6,3.5,7.3,9.1,11.5,14.8,18.2,21.5,25.0,28.8,31.2,34.5,820,3100], backgroundColor: (ctx) => ctx.dataIndex >= 12 ? '#BA7517' : (ctx.dataIndex >= 9 ? '#1D9E75' : '#0C447C'), borderRadius: 3 }
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, ticks: { ...defaults.scales.y.ticks, callback: v => v >= 1000 ? (v/1000).toFixed(1) + 'M€' : v + 'K€' } } } }
+});
+
+new Chart(document.getElementById('chartScenarios'), {
+  type: 'bar',
+  data: {
+    labels: ['19,90€ Agressif','24,90€ Modéré','29,90€ Premium'],
+    datasets: [
+      { label: 'Marge brute %', data: [65.5, 72.5, 77.1], backgroundColor: ['#BA7517','#1D9E75','#0C447C'], borderRadius: 3 },
+      { label: 'LTV/CAC', data: [4.5, 6.8, 8.1], backgroundColor: ['rgba(186,117,23,0.35)','rgba(29,158,117,0.35)','rgba(12,68,124,0.35)'], borderRadius: 3 }
+    ]
+  },
+  options: { ...defaults, plugins: { ...defaults.plugins, legend: { display: true, position: 'bottom', labels: { font: { size: 10, family: "'Helvetica Neue', Arial, sans-serif" }, color: textColor, boxWidth: 10, padding: 8 } } } }
+});
+
+new Chart(document.getElementById('chartRisques'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      { label: 'Zone Rouge', data: [{ x: 4, y: 4, r: 14 }, { x: 3, y: 5, r: 13 }, { x: 3, y: 4, r: 11 }, { x: 3, y: 4, r: 11 }], backgroundColor: 'rgba(226,75,74,0.65)', borderColor: '#E24B4A', borderWidth: 1 },
+      { label: 'Zone Orange', data: [{ x: 2, y: 5, r: 10 }, { x: 3, y: 3, r: 9 }, { x: 2, y: 4, r: 8 }, { x: 3, y: 2, r: 7 }, { x: 2, y: 3, r: 7 }], backgroundColor: 'rgba(239,159,39,0.65)', borderColor: '#EF9F27', borderWidth: 1 },
+      { label: 'Zone Verte', data: [{ x: 1, y: 4, r: 6 }], backgroundColor: 'rgba(29,158,117,0.65)', borderColor: '#1D9E75', borderWidth: 1 }
+    ]
+  },
+  options: {
+    ...defaults,
+    plugins: { ...defaults.plugins, legend: { display: true, position: 'bottom', labels: { font: { size: 10, family: "'Helvetica Neue', Arial, sans-serif" }, color: textColor, boxWidth: 10, padding: 8, usePointStyle: true } } },
+    scales: {
+      x: { ...defaults.scales.x, title: { display: true, text: 'Probabilité (1-5)', color: textColor, font: { size: 11 } }, min: 0, max: 6 },
+      y: { ...defaults.scales.y, title: { display: true, text: 'Impact (1-5)', color: textColor, font: { size: 11 } }, min: 0, max: 6 }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartBudget'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Meta Ads 44%','Google Ads 16%','Influence 24%','Outils 4%','SEO/Contenu 6%','Partenariats 6%'],
+    datasets: [{ data: [44,16,24,4,6,6], backgroundColor: ['#0C447C','#1D9E75','#BA7517','#4A7FAA','#6CB8A0','#B0A898'], borderWidth: 0 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'bottom', labels: { font: { size: 10, family: "'Helvetica Neue', Arial, sans-serif" }, color: textColor, boxWidth: 10, padding: 8 } }, tooltip: defaults.plugins.tooltip }, cutout: '57%' }
+});
+</script>
